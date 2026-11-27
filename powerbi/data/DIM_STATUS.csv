@@ -1,0 +1,6 @@
+status_key,status_name,is_resolved,is_active_backlog
+1,Open,N,Y
+2,Assigned,N,Y
+3,Pending,N,Y
+4,Resolved,Y,N
+5,Closed,Y,N

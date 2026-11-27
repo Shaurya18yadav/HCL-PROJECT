@@ -1,0 +1,91 @@
+erDiagram
+    DIM_DATE ||--o{ FACT_TICKETS : "created_date_key"
+    DIM_DATE ||--o{ FACT_TICKETS : "resolved_date_key"
+    DIM_EMPLOYEE ||--o{ FACT_TICKETS : "employee_key"
+    DIM_TECHNICIAN ||--o{ FACT_TICKETS : "technician_key"
+    DIM_DEPARTMENT ||--o{ FACT_TICKETS : "department_key"
+    DIM_CATEGORY ||--o{ FACT_TICKETS : "category_key"
+    DIM_PRIORITY ||--o{ FACT_TICKETS : "priority_key"
+    DIM_STATUS ||--o{ FACT_TICKETS : "status_key"
+
+    FACT_TICKETS {
+        NUMBER ticket_key PK
+        VARCHAR2 ticket_id UK
+        NUMBER created_date_key FK
+        NUMBER resolved_date_key FK
+        NUMBER employee_key FK
+        NUMBER technician_key FK
+        NUMBER department_key FK
+        NUMBER category_key FK
+        NUMBER priority_key FK
+        NUMBER status_key FK
+        VARCHAR2 region
+        VARCHAR2 source_channel
+        TIMESTAMP created_at
+        TIMESTAMP assigned_at
+        TIMESTAMP resolved_at
+        TIMESTAMP closed_at
+        NUMBER sla_target_hours
+        NUMBER resolution_hours
+        NUMBER is_sla_compliant
+        NUMBER satisfaction_rating
+        NUMBER ticket_count
+    }
+
+    DIM_DATE {
+        NUMBER date_key PK
+        DATE full_date
+        NUMBER day_of_month
+        VARCHAR2 day_name
+        NUMBER day_of_week
+        NUMBER week_of_year
+        NUMBER month_number
+        VARCHAR2 month_name
+        NUMBER calendar_quarter
+        NUMBER calendar_year
+        VARCHAR2 is_weekend
+    }
+
+    DIM_EMPLOYEE {
+        NUMBER employee_key PK
+        VARCHAR2 employee_id UK
+        VARCHAR2 employee_name
+        VARCHAR2 department_id
+        VARCHAR2 region
+        VARCHAR2 location
+    }
+
+    DIM_TECHNICIAN {
+        NUMBER technician_key PK
+        VARCHAR2 technician_id UK
+        VARCHAR2 technician_name
+        VARCHAR2 support_team
+        NUMBER experience_years
+    }
+
+    DIM_DEPARTMENT {
+        NUMBER department_key PK
+        VARCHAR2 department_id UK
+        VARCHAR2 department_name
+    }
+
+    DIM_CATEGORY {
+        NUMBER category_key PK
+        VARCHAR2 category_id UK
+        VARCHAR2 category_name
+        VARCHAR2 category_description
+    }
+
+    DIM_PRIORITY {
+        NUMBER priority_key PK
+        VARCHAR2 priority_name UK
+        NUMBER target_resolution_hours
+        NUMBER priority_rank
+    }
+
+    DIM_STATUS {
+        NUMBER status_key PK
+        VARCHAR2 status_name UK
+        VARCHAR2 is_resolved
+        VARCHAR2 is_active_backlog
+    }

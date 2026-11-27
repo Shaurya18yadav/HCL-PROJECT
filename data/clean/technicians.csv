@@ -1,0 +1,31 @@
+technician_id,technician_name,support_team,experience_years
+TECH-001,Alex Brown,Tier 1 Desktop Support,11
+TECH-002,Jordan Miller,Network Operations,2
+TECH-003,Taylor Martinez,Systems Administration,1
+TECH-004,Morgan Gonzalez,Security & Identity Ops,12
+TECH-005,Sam Thomas,Cloud & DevOps Support,5
+TECH-006,Chris Jackson,Tier 1 Desktop Support,4
+TECH-007,Pat Perez,Network Operations,4
+TECH-008,Robin Harris,Systems Administration,3
+TECH-009,Casey Ramirez,Security & Identity Ops,12
+TECH-010,Jamie Smith,Cloud & DevOps Support,2
+TECH-011,Avery Brown,Tier 1 Desktop Support,11
+TECH-012,Riley Miller,Network Operations,12
+TECH-013,Logan Martinez,Systems Administration,15
+TECH-014,Dakota Gonzalez,Security & Identity Ops,9
+TECH-015,Reese Thomas,Cloud & DevOps Support,2
+TECH-016,Cameron Jackson,Tier 1 Desktop Support,10
+TECH-017,Quinn Perez,Network Operations,7
+TECH-018,Skyler Harris,Systems Administration,1
+TECH-019,Jesse Ramirez,Security & Identity Ops,1
+TECH-020,Kendall Smith,Cloud & DevOps Support,2
+TECH-021,Hayden Brown,Tier 1 Desktop Support,4
+TECH-022,Peyton Miller,Network Operations,4
+TECH-023,Finley Martinez,Systems Administration,9
+TECH-024,Emerson Gonzalez,Security & Identity Ops,10
+TECH-025,Adrian Thomas,Cloud & DevOps Support,1
+TECH-026,Rowan Jackson,Tier 1 Desktop Support,9
+TECH-027,Elliott Perez,Network Operations,4
+TECH-028,Sage Harris,Systems Administration,12
+TECH-029,Harper Ramirez,Security & Identity Ops,11
+TECH-030,Rory Smith,Cloud & DevOps Support,12

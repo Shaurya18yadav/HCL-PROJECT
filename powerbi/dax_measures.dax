@@ -1,0 +1,181 @@
+// =============================================================================
+// FILE: dax_measures.dax
+// PROJECT: IT Help-Desk Ticket Analysis
+// DESCRIPTION: Production DAX Measures for Enterprise Power BI Reporting
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. CORE VOLUME MEASURES
+// -----------------------------------------------------------------------------
+
+// Total Tickets Logged
+Total Tickets = 
+COUNTROWS(FACT_TICKETS)
+
+// Total Successfully Resolved or Closed Incidents
+Resolved Tickets = 
+CALCULATE(
+    COUNTROWS(FACT_TICKETS),
+    DIM_STATUS[is_resolved] = "Y"
+)
+
+// Active Unresolved Incidents (Open, Assigned, Pending)
+Open Tickets = 
+CALCULATE(
+    COUNTROWS(FACT_TICKETS),
+    DIM_STATUS[is_active_backlog] = "Y"
+)
+
+// Ticket Resolution Rate (%)
+Resolution Rate % = 
+DIVIDE(
+    [Resolved Tickets],
+    [Total Tickets],
+    0
+) * 100
+
+// High-Severity Ticket Volume (Critical & High)
+High Severity Tickets = 
+CALCULATE(
+    COUNTROWS(FACT_TICKETS),
+    DIM_PRIORITY[priority_name] IN { "Critical", "High" }
+)
+
+// Critical Ticket Volume
+Critical Tickets = 
+CALCULATE(
+    COUNTROWS(FACT_TICKETS),
+    DIM_PRIORITY[priority_name] = "Critical"
+)
+
+
+// -----------------------------------------------------------------------------
+// 2. RESOLUTION TIME & EFFICIENCY MEASURES
+// -----------------------------------------------------------------------------
+
+// Mean Time to Resolution (MTTR in Hours)
+Average Resolution Hours = 
+CALCULATE(
+    AVERAGE(FACT_TICKETS[resolution_hours]),
+    DIM_STATUS[is_resolved] = "Y"
+)
+
+// Median Resolution Duration (Resilient against extreme backlog outliers)
+Median Resolution Hours = 
+CALCULATE(
+    MEDIAN(FACT_TICKETS[resolution_hours]),
+    DIM_STATUS[is_resolved] = "Y"
+)
+
+// Minimum Resolution Hours
+Min Resolution Hours = 
+CALCULATE(
+    MIN(FACT_TICKETS[resolution_hours]),
+    DIM_STATUS[is_resolved] = "Y"
+)
+
+// Maximum Resolution Hours
+Max Resolution Hours = 
+CALCULATE(
+    MAX(FACT_TICKETS[resolution_hours]),
+    DIM_STATUS[is_resolved] = "Y"
+)
+
+
+// -----------------------------------------------------------------------------
+// 3. SERVICE LEVEL AGREEMENT (SLA) MEASURES
+// -----------------------------------------------------------------------------
+
+// Count of Resolved Tickets that Met Contractual SLA Resolution Target
+Compliant SLA Tickets = 
+CALCULATE(
+    COUNTROWS(FACT_TICKETS),
+    DIM_STATUS[is_resolved] = "Y",
+    FACT_TICKETS[is_sla_compliant] = 1
+)
+
+// Count of Resolved Tickets that Breached Contractual SLA Target
+Breached SLA Tickets = 
+CALCULATE(
+    COUNTROWS(FACT_TICKETS),
+    DIM_STATUS[is_resolved] = "Y",
+    FACT_TICKETS[is_sla_compliant] = 0
+)
+
+// SLA Compliance Rate (%)
+SLA Compliance % = 
+DIVIDE(
+    [Compliant SLA Tickets],
+    [Resolved Tickets],
+    0
+) * 100
+
+// SLA Breach Rate (%)
+SLA Breach Rate % = 
+100 - [SLA Compliance %]
+
+
+// -----------------------------------------------------------------------------
+// 4. CUSTOMER SATISFACTION (CSAT) MEASURES
+// -----------------------------------------------------------------------------
+
+// Total Volume of Submitted Satisfaction Surveys
+Rated Tickets Count = 
+CALCULATE(
+    COUNT(FACT_TICKETS[satisfaction_rating]),
+    FACT_TICKETS[satisfaction_rating] <> BLANK()
+)
+
+// Average CSAT Score (1.00 to 5.00 Scale)
+Average Satisfaction = 
+CALCULATE(
+    AVERAGE(FACT_TICKETS[satisfaction_rating]),
+    FACT_TICKETS[satisfaction_rating] <> BLANK()
+)
+
+// CSAT Survey Response Rate (%)
+CSAT Response Rate % = 
+DIVIDE(
+    [Rated Tickets Count],
+    [Resolved Tickets],
+    0
+) * 100
+
+// Positive CSAT Score Count (Ratings 4 and 5)
+Positive Ratings Count = 
+CALCULATE(
+    COUNTROWS(FACT_TICKETS),
+    FACT_TICKETS[satisfaction_rating] >= 4
+)
+
+// Percentage of Satisfied Responses (% Top-Box CSAT)
+Positive CSAT % = 
+DIVIDE(
+    [Positive Ratings Count],
+    [Rated Tickets Count],
+    0
+) * 100
+
+
+// -----------------------------------------------------------------------------
+// 5. TIME-INTELLIGENCE & TREND MEASURES
+// -----------------------------------------------------------------------------
+
+// Prior Month Ticket Volume
+Tickets Prior Month = 
+CALCULATE(
+    [Total Tickets],
+    DATEADD(DIM_DATE[full_date], -1, MONTH)
+)
+
+// Month-over-Month Ticket Volume Growth
+MoM Ticket Growth = 
+[Total Tickets] - [Tickets Prior Month]
+
+// Month-over-Month Ticket Volume Growth Rate (%)
+MoM Ticket Growth % = 
+DIVIDE(
+    [MoM Ticket Growth],
+    [Tickets Prior Month],
+    0
+) * 100

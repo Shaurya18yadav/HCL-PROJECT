@@ -1,0 +1,5 @@
+priority,target_resolution_hours
+Critical,4
+High,8
+Medium,24
+Low,48

@@ -1,0 +1,12 @@
+issue,rule_applied,rows_affected
+Duplicate ticket_id records detected,Deduplicated keeping the first recorded occurrence,220
+Inconsistent category identifier / spelling,Standardized to canonical CAT-xx taxonomy using category lookup,117
+Non-standard priority values,"Mapped alias codes (e.g. CRIT, Urgent, MED) to standard priority classes",79
+Invalid or negative SLA target hours,Recomputed target SLA hours deterministically from priority SLA rules,25
+Inconsistent date formats parsed,Normalized heterogeneous date formats to ISO-8601 (YYYY-MM-DD HH:MM:SS),90
+Chronological inversion: assigned_at earlier than created_at,Adjusted assigned_at to created_at + 10 minutes,12
+Negative resolution duration (clock drift / logging error),Recalculated positive resolution duration from valid chronological delta,35
+Extreme resolution duration outliers (>400 hrs),Capped at operational boundary of 120.0 hours and aligned resolved_at,40
+Assigned/Resolved tickets missing valid technician_id,Imputed technician assignment via deterministic support team pool rotation,148
+Voluntary satisfaction rating missingness,Retained genuine unrated tickets as NULL (did not impute zero to avoid metric skew),5165
+Foreign Key Referential Integrity Verification,"Verified 100% relational integrity across Employee, Department, Category, and Technician dimensions",0

@@ -1,0 +1,68 @@
+{
+    "project_title": "IT Help-Desk Ticket Analysis",
+    "generated_at": "2026-11-27 21:47:45",
+    "kpis": {
+        "1_total_tickets": {
+            "value": 14500,
+            "unit": "tickets",
+            "description": "Total volume of unique IT support tickets logged."
+        },
+        "2_total_resolved_tickets": {
+            "value": 12474,
+            "unit": "tickets",
+            "description": "Total incidents successfully resolved or closed."
+        },
+        "3_total_open_tickets": {
+            "value": 2026,
+            "unit": "tickets",
+            "description": "Active unresolved incident backlog (Open, Assigned, Pending)."
+        },
+        "4_average_resolution_time_hours": {
+            "value": 19.66,
+            "unit": "hours",
+            "description": "Mean Time to Resolution (MTTR) for resolved incidents."
+        },
+        "5_median_resolution_time_hours": {
+            "value": 11.65,
+            "unit": "hours",
+            "description": "Median resolution duration, robust against severe outliers."
+        },
+        "6_sla_compliance_percentage": {
+            "value": 81.48,
+            "unit": "%",
+            "description": "Percentage of resolved tickets meeting target SLA resolution hours."
+        },
+        "7_average_satisfaction_rating": {
+            "value": 4.07,
+            "unit": "score (1-5)",
+            "description": "Mean Customer Satisfaction (CSAT) rating across rated tickets."
+        },
+        "8_ticket_resolution_rate_percentage": {
+            "value": 86.03,
+            "unit": "%",
+            "description": "Percentage of total logged tickets that have reached resolution."
+        },
+        "9_tickets_by_priority": {
+            "breakdown": {
+                "Medium": 6503,
+                "Low": 3597,
+                "High": 3216,
+                "Critical": 1184
+            },
+            "unit": "tickets",
+            "description": "Distribution of tickets across contractual urgency tiers."
+        },
+        "10_tickets_by_category": {
+            "breakdown": {
+                "Software & Applications": 3996,
+                "Hardware": 3706,
+                "Network & Connectivity": 2666,
+                "Access & Identity": 2194,
+                "Email & Collaboration": 1134,
+                "Cloud & Infrastructure": 804
+            },
+            "unit": "tickets",
+            "description": "Distribution of tickets across technical taxonomy categories."
+        }
+    }
+}

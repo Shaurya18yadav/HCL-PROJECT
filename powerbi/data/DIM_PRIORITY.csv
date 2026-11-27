@@ -1,0 +1,5 @@
+priority_key,priority_name,target_resolution_hours,priority_rank
+1,Critical,4.0,1
+2,High,8.0,2
+3,Medium,24.0,3
+4,Low,48.0,4

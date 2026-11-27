@@ -1,0 +1,9 @@
+department_key,department_id,department_name
+1,DEP-101,Engineering
+2,DEP-102,Sales
+3,DEP-103,Marketing
+4,DEP-104,Human Resources
+5,DEP-105,Finance & Accounting
+6,DEP-106,Customer Support
+7,DEP-107,Legal & Compliance
+8,DEP-108,Operations & Logistics

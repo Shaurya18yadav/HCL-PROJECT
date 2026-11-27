@@ -1,0 +1,7 @@
+category_id,category_name,category_description
+CAT-01,Hardware,"Laptops, monitors, peripherals, docking stations, and physical IT equipment."
+CAT-02,Software & Applications,"OS issues, office productivity suites, local client software, and crashes."
+CAT-03,Network & Connectivity,"VPN connectivity, office Wi-Fi, Ethernet, DNS, and bandwidth latency."
+CAT-04,Access & Identity,"Password resets, MFA configuration, SSO, Active Directory, and role privileges."
+CAT-05,Email & Collaboration,"Outlook/Exchange sync, Teams, Slack, distribution lists, and shared drives."
+CAT-06,Cloud & Infrastructure,"Cloud VM instances, database connectivity, CI/CD runners, and storage buckets."
