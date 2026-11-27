@@ -5,6 +5,7 @@
 [![Database-Oracle%20SQL-red](https://img.shields.io/badge/Database-Oracle%20SQL-red.svg)](https://www.oracle.com/database/)
 [![Power%20BI-Ready-yellow](https://img.shields.io/badge/Power%20BI-Ready-yellow.svg)](https://powerbi.microsoft.com/)
 [![Streamlit-Interactive%20App-orange](https://img.shields.io/badge/Streamlit-Interactive%20App-orange.svg)](https://streamlit.io/)
+[![Vercel-Web%20Dashboard-black](https://img.shields.io/badge/Vercel-Web%20Dashboard-black.svg)](https://vercel.com/)
 [![Status-Completed-success](https://img.shields.io/badge/Status-Completed-success.svg)]()
 
 ---
@@ -125,6 +126,10 @@ IT-Help-Desk-Ticket-Analysis/
 │   └── insights.md                   # 5 Data-driven findings & 5 business recommendations
 │
 ├── requirements.txt                  # Python dependencies
+├── index.html                        # Standalone SaaS Web Dashboard (Vercel deployment)
+├── index.py                          # Vercel Serverless WSGI / HTTP entrypoint
+├── api/index.py                      # Vercel API routing handler
+├── vercel.json                       # Clean Vercel deployment configuration
 ├── README.md                         # Master project documentation
 └── .gitignore                        # Git exclusion configuration
 ```
@@ -220,6 +225,12 @@ streamlit run app/streamlit_app.py
 ```
 *Launches an interactive web dashboard at `http://localhost:8501` featuring real-time multi-dimensional sidebar filters and CSV data downloads.*
 
+### Step 8: Production Cloud Web Deployment (Vercel)
+The project includes a standalone, high-performance web dashboard in `index.html` configured for zero-configuration deployment to [Vercel](https://vercel.com/):
+- **Live Deployment Platform**: Vercel Serverless Platform
+- **Entrypoints**: `index.py` / `api/index.py` (WSGI & BaseHTTPRequestHandler compliant)
+- **Features**: Interactive sidebar filters (Department, Category, Priority, Region, Engineer), 5 elevated KPI cards, 6 Chart.js data visualizations, 2x2 strategic operations summary, and filtered incident telemetry data table with CSV export.
+
 ---
 
 ## 7. Key Performance Indicators (KPIs) Summary
@@ -301,6 +312,7 @@ The pipeline generates 8 publication-grade charts saved at 300 DPI in [`reports/
 - [x] **P10: Executed Jupyter Notebook** (`notebooks/IT_Help_Desk_Analysis.ipynb`)
 - [x] **P10: Power BI DAX Measures & Canvas Guides** (`powerbi/dax_measures.dax`, `powerbi/data_model_guide.md`, `powerbi/dashboard_layout_guide.md`, `powerbi/data/`)
 - [x] **P11: Interactive Streamlit Dashboard** (`app/streamlit_app.py`)
+- [x] **P12: Production Cloud Web Deployment** (`index.html`, `index.py`, `api/index.py`, `vercel.json`)
 - [x] **P13: Data-Driven Insights & Business Recommendations** (`docs/insights.md`)
 - [x] **Production Repository Setup** (`requirements.txt`, `.gitignore`, `README.md`)
 
